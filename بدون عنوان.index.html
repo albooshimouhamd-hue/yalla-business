@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يلا بزنس</title>
+
+<link rel="manifest" href="manifest.json">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #6a00ff, #ff6ad5);
+    color: #fff;
+    text-align: center;
+}
+
+.container {
+    max-width: 420px;
+    margin: auto;
+    padding: 20px;
+}
+
+.logo {
+    width: 140px;
+    border-radius: 50%;
+    margin: 20px 0;
+    border: 3px solid #fff;
+}
+
+h1 { color: #ffeb3b; }
+
+.btn {
+    display: block;
+    margin: 10px 0;
+    padding: 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+.telegram { background: #0088cc; }
+.facebook { background: #1877f2; }
+.whatsapp { background: #25d366; }
+.instagram { background: #e1306c; }
+.bot { background: #6a00ff; }
+
+.counter {
+    margin-top: 15px;
+}
+
+.install-btn {
+    margin-top: 15px;
+    padding: 10px;
+    background: orange;
+    border-radius: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="logo.png" class="logo">
+
+<h1>يلا بزنس</h1>
+<p>كل روابطك في مكان واحد 🚀</p>
+
+<a href="https://t.me/+Akzsckrgyc0yYTdk" class="btn telegram">تلغرام الرسمية</a>
+<a href="https://t.me/+h5Q933VN3Y1kMWFk" class="btn telegram">سستم تلغرام</a>
+<a href="https://www.facebook.com/YallaBusiness" class="btn facebook">فيسبوك</a>
+<a href="https://whatsapp.com/channel/0029VbATmfVGE56bpXnPX52n" class="btn whatsapp">واتساب</a>
+<a href="https://www.instagram.com/yallabusines_sy/" class="btn instagram">انستغرام</a>
+<a href="https://t.me/Shaikh_AlKar_Bot" class="btn bot">بوت الاشتراك</a>
+
+<div class="counter">
+👁️ عدد الزوار: <span id="count">...</span>
+</div>
+
+<div class="install-btn" id="installBtn">📲 تثبيت التطبيق</div>
+
+</div>
+
+<script>
+// عداد زوار حقيقي
+fetch('https://api.countapi.xyz/hit/yalla-business/visits')
+.then(res => res.json())
+.then(data => {
+document.getElementById('count').innerText = data.value;
+});
+
+// تثبيت التطبيق
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+e.preventDefault();
+deferredPrompt = e;
+});
+
+document.getElementById('installBtn').addEventListener('click', () => {
+if(deferredPrompt){
+deferredPrompt.prompt();
+}
+});
+
+// Service Worker
+if ('serviceWorker' in navigator) {
+navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>
